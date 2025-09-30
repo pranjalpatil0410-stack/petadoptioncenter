@@ -1,0 +1,58 @@
+<svg width="300" height="220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="OeroGradient" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" style="stop-color:#696969;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#2F4F4F;stop-opacity:1" />
+      </radialGradient>
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+      </filter>
+    </defs>
+    
+    <!-- Background -->
+    <rect width="300" height="220" fill="#f0f8ff"/>
+    
+    <!-- Pet body -->
+    <ellipse cx="150" cy="140" rx="60" ry="45" fill="url(#OeroGradient)" filter="url(#shadow)"/>
+    
+    <!-- Pet head -->
+    <circle cx="150" cy="80" r="35" fill="url(#OeroGradient)" filter="url(#shadow)"/>
+    
+    
+    
+    
+    <!-- Cat ears -->
+    <polygon points="130,50 140,30 150,50" fill="#2F4F4F"/>
+    <polygon points="150,50 160,30 170,50" fill="#2F4F4F"/>
+    <polygon points="135,45 140,35 145,45" fill="#ffb6c1"/>
+    <polygon points="155,45 160,35 165,45" fill="#ffb6c1"/>
+    
+    <!-- Cat whiskers -->
+    <line x1="110" y1="85" x2="130" y2="80" stroke="#000" stroke-width="1"/>
+    <line x1="110" y1="90" x2="130" y2="90" stroke="#000" stroke-width="1"/>
+    <line x1="170" y1="80" x2="190" y2="85" stroke="#000" stroke-width="1"/>
+    <line x1="170" y1="90" x2="190" y2="90" stroke="#000" stroke-width="1"/>
+    
+    <!-- Cat tail -->
+    <path d="M 210 140 Q 230 120 225 100" stroke="#2F4F4F" stroke-width="12" fill="none"/>
+    
+    
+    <!-- Eyes -->
+    <circle cx="140" cy="75" r="4" fill="#000"/>
+    <circle cx="160" cy="75" r="4" fill="#000"/>
+    <circle cx="141" cy="73" r="1" fill="#fff"/>
+    <circle cx="161" cy="73" r="1" fill="#fff"/>
+    
+    <!-- Legs -->
+    <ellipse cx="130" cy="175" rx="8" ry="15" fill="#2F4F4F"/>
+    <ellipse cx="150" cy="175" rx="8" ry="15" fill="#2F4F4F"/>
+    <ellipse cx="170" cy="175" rx="8" ry="15" fill="#2F4F4F"/>
+    
+    <!-- Name label -->
+    <rect x="10" y="190" width="80" height="25" fill="rgba(255,255,255,0.9)" rx="5"/>
+    <text x="50" y="205" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333" text-anchor="middle">Oero</text>
+    
+    <!-- Breed label -->
+    <rect x="210" y="190" width="80" height="25" fill="rgba(255,255,255,0.9)" rx="5"/>
+    <text x="250" y="205" font-family="Arial, sans-serif" font-size="10" fill="#666" text-anchor="middle">Cookie Cat</text>
+  </svg>

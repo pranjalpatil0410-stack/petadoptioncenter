@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Adoption Center</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin:0; padding:0; background:#f8f9fa; color:#333; }
+    header { background:#db68a0; color:white; padding:20px; text-align:center; }
+    header h1 { margin:0; font-size:2.2em; }
+    nav { background:#333; text-align:center; padding:12px; }
+    nav a { color:white; margin:0 15px; text-decoration:none; font-weight:bold; font-size:1.1em; }
+    nav a:hover { color:#db68a0; }
+    section { padding:40px 20px; max-width:1000px; margin:auto; }
+    h2 { color:#db68a0; margin-bottom:15px; }
+    .hidden { display:none; }
+
+    /* Home */
+    .hero { text-align:center; padding:30px; background:white; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1); }
+    .hero p { font-size:1.1em; line-height:1.6; margin:20px 0; }
+    .btn-main { background:#db68a0; color:white; padding:12px 20px; border:none; border-radius:6px; font-size:1em; cursor:pointer; }
+    .btn-main:hover { background:#b85788; }
+
+    /* Forms */
+    .form-container { max-width:450px; margin:auto; background:white; padding:25px; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1); }
+    .form-container input, .form-container textarea { width:100%; padding:12px; margin:10px 0; border:1px solid #ccc; border-radius:6px; font-size:1em; }
+    .form-container button { width:100%; padding:12px; background:#db68a1; color:white; border:none; border-radius:6px; cursor:pointer; font-size:1.1em; }
+    .form-container button:hover { background:#b85788; }
+
+    /* Gallery */
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; margin-top:20px; }
+    .card { background:white; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1); overflow:hidden; transition:transform .2s; padding-bottom:10px; }
+    .card:hover { transform:scale(1.03); }
+    .card img { width:100%; height:220px; object-fit:cover; }
+    .card h3 { margin:10px 0 5px; text-align:center; }
+    .card p { margin:5px 0; font-size:0.95em; text-align:center; }
+    .card button { margin:10px auto; display:block; padding:10px 15px; background:#db68a0; color:white; border:none; border-radius:6px; cursor:pointer; }
+    .card button:hover { background:#b85788; }
+
+    /* Reviews */
+    .review-list { margin-top:20px; }
+    .review { background:#fff; padding:15px; margin:10px 0; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+    .review h4 { margin:5px 0; color:#555; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🐾 Pet Adoption Center 🐾</h1>
+    <p> FIND YOUR FUREVER FRIEND TODAY 💗 </p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('login')">Login</a>
+    <a href="#" onclick="showSection('signup')">Signup</a>
+    <a href="#" onclick="showSection('gallery')">Adopt a Pet</a>
+    <a href="#" onclick="showSection('reviews')">Reviews</a>
+  </nav>
+
+  <!-- Home -->
+  <section id="home">
+    <div class="hero">
+      <h1> Pet Adoption Center</h1>
+      <p>Find your perfect companion today!</p>
+      <p>We provide verified details about every pet, including health, vaccination, and temperament.</p>
+      <button class="btn-main" onclick="showSection('gallery')">View Available Pets</button>
+      <div style="margin-top: 1rem;">
+        <button onclick="openAdminPanel()" 
+                style="background: #e74c3c; color: white; padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; font-size: 0.9rem;">
+          🔐 Admin Panel
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="login" class="hidden">
+    <div class="form-container">
+      <h2>Login</h2>
+      <form onsubmit="handleLogin(event)">
+        <input type="email" id="login-email" placeholder="Email" required onchange="checkAdminEmail()">
+        <input type="tel" id="login-phone" placeholder="Phone Number (Optional for Admin)" maxlength="10"
+               oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p>Don't have an account? <a href="#" onclick="showSection('signup')">Signup</a></p>
+      <p><small>Admin? Use your admin email and password (phone optional)</small></p>
+    </div>
+  </section>
+
+  <!-- Signup -->
+  <section id="signup" class="hidden">
+    <div class="form-container">
+      <h2>Create an Account</h2>
+      <form onsubmit="handleSignup(event)">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" id="signup-phone" placeholder="Phone Number" maxlength="10" required 
+               oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Signup</button>
+      </form>
+      <p>Already have an account? <a href="#" onclick="showSection('login')">Login</a></p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="hidden">
+    <h2>Meet Our Lovely Pets</h2>
+    <div class="gallery">
+      <div class="card">
+        <img src="D:/pets/images/Milo.jpeg" alt="Milo">
+        <h3>Milo</h3>
+        <p><b>Breed:</b> Boxer</p>
+        <p><b>Age:</b> 3 Years</p>
+        <p><b>Location:</b> Mumbai</p>
+        <button onclick="openAdoptForm('Milo')">Adopt Me</button>
+      </div>
+      <div class="card">
+        <img src="D:/pets/images/Teesha.jpeg" alt="Teesha">
+        <h3>Teesha</h3>
+        <p><b>Breed:</b> Indie Cat</p>
+        <p><b>Age:</b> 11 Months</p>
+        <p><b>Location:</b> Delhi</p>
+        <button onclick="openAdoptForm('Teesha')">Adopt Me</button>
+      </div>
+      <div class="card">
+        <img src="D:/pets/images/Simba.jpeg" alt="Simba">
+        <h3>Simba</h3>
+        <p><b>Breed:</b> Tabby Cat</p>
+        <p><b>Age:</b> 1 Year</p>
+        <p><b>Location:</b> Bangalore</p>
+        <button onclick="openAdoptForm('Simba')">Adopt Me</button>
+      </div>
+      <div class="card">
+        <img src="D:/pets/images/Snowy.jpeg" alt="Snowy">
+        <h3>Snowy</h3>
+        <p><b>Breed:</b> Domestic Cat</p>
+        <p><b>Age:</b> 6 Months</p>
+        <p><b>Location:</b> Pune</p>
+        <button onclick="openAdoptForm('Snowy')">Adopt Me</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adoption Form -->
+  <section id="adopt-form" class="hidden">
+    <div class="form-container">
+      <h2>Adoption Request for <span id="pet-name"></span></h2>
+      <input type="text" placeholder="Your Full Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="tel" placeholder="Your Phone Number" maxlength="10" required 
+             oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+      <textarea placeholder="Why do you want to adopt this pet?" rows="4" required></textarea>
+      <button onclick="submitAdoption()">Submit Request</button>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="hidden">
+    <h2>What Our Adopters Say 🐾</h2>
+    <div id="review-list" class="review-list">
+      <div class="review"><p>"I adopted Milo and he’s amazing!"</p><h4>- Anjali, Mumbai</h4></div>
+    </div>
+
+    <div class="form-container" style="margin-top:30px;">
+      <h3>Leave a Review</h3>
+      <input type="text" id="reviewer-name" placeholder="Your Name" required>
+      <textarea id="review-text" placeholder="Write your review here..." rows="4" required></textarea>
+      <button onclick="addReview()">Submit Review</button>
+    </div>
+  </section>
+
+ 
+  <script>
+    const API_BASE = 'http://localhost:3000/api';
+    let currentUser = null;
+
+    // Show/hide sections
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      
+      // Load data when switching to certain sections
+      if (id === 'gallery') {
+        loadPets();
+      } else if (id === 'reviews') {
+        loadReviews();
+      }
+    }
+
+    // Check if user is logged in
+    function checkAuth() {
+      const token = localStorage.getItem('token');
+      const user = localStorage.getItem('user');
+      if (token && user) {
+        currentUser = JSON.parse(user);
+        updateNavForLoggedInUser();
+      }
+    }
+    // Update navigation for logged in user
+    function updateNavForLoggedInUser() {
+      const nav = document.querySelector('nav');
+      if (currentUser) {
+        nav.innerHTML = `
+          <a href="#" onclick="showSection('home')">Home</a>
+          <a href="#" onclick="showSection('gallery')">Adopt a Pet</a>
+          <a href="#" onclick="showSection('reviews')">Reviews</a>
+          <a href="http://localhost:3000/admin" target="_blank" style="color: #ff6b6b;">Admin</a>
+          <a href="#" onclick="logout()">Logout</a>
+        `;
+      } else {
+        nav.innerHTML = `
+          <a href="#" onclick="showSection('home')">Home</a>
+          <a href="#" onclick="showSection('login')">Login</a>
+          <a href="#" onclick="showSection('signup')">Signup</a>
+          <a href="#" onclick="showSection('gallery')">Adopt a Pet</a>
+          <a href="#" onclick="showSection('reviews')">Reviews</a>
+        `;
+      }
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      currentUser = null;
+      location.reload();
+    }
+
+    // Handle login
+    async function handleLogin(event) {
+      event.preventDefault();
+      const form = event.target;
+      const email = form.querySelector('input[type="email"]').value;
+      const phone = form.querySelector('input[type="tel"]').value;
+      const password = form.querySelector('input[type="password"]').value;
+
+      // Check if this is admin login
+      const isAdminLogin = email === 'petadoptioncenter04@gmail.com';
+
+      try {
+        const response = await fetch(`${API_BASE}/login`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email, phone, password }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          currentUser = data.user;
+          updateNavForLoggedInUser();
+          
+          if (data.user.role === 'admin') {
+            const goToAdmin = confirm('Admin login successful! Click OK to go to Admin Panel, or Cancel to stay here.');
+            if (goToAdmin) {
+              window.location.href = 'http://localhost:3000/admin';
+            }
+          } else {
+            alert('Login successful!');
+          }
+          showSection('home');
+        } else {
+          alert(data.error || 'Login failed');
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        alert(`Network error: ${error.message}. Please make sure the server is running on http://localhost:3000`);
+      }
+    }
+
+    // Handle signup
+    async function handleSignup(event) {
+      event.preventDefault();
+      const form = event.target;
+      const name = form.querySelector('input[type="text"]').value;
+      const email = form.querySelector('input[type="email"]').value;
+      const phone = form.querySelector('input[type="tel"]').value;
+      const password = form.querySelector('input[type="password"]').value;
+
+      try {
+        const response = await fetch(`${API_BASE}/signup`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ name, email, phone, password }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          currentUser = data.user;
+          updateNavForLoggedInUser();
+          alert('Account created successfully!');
+          showSection('home');
+        } else {
+          alert(data.error || 'Signup failed');
+        }
+      } catch (error) {
+        alert('Network error. Please try again.');
+      }
+    }
+
+    // Load pets from backend
+    async function loadPets() {
+      try {
+        const response = await fetch(`${API_BASE}/pets`);
+        const pets = await response.json();
+        
+        if (response.ok) {
+          displayPets(pets);
+        }
+      } catch (error) {
+        console.error('Error loading pets:', error);
+      }
+    }
+
+    // Display pets in gallery
+    function displayPets(pets) {
+      const gallery = document.querySelector('#gallery .gallery');
+      gallery.innerHTML = '';
+      
+      pets.forEach(pet => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        
+        const buttonText = pet.status === 'pending' ? 'Adoption in Process' : 'Adopt Me';
+        const buttonDisabled = pet.status === 'pending' ? 'disabled' : '';
+        const buttonStyle = pet.status === 'pending' ? 'background: #888; cursor: not-allowed;' : '';
+        
+        card.innerHTML = `
+          <img src="${pet.image_url}" alt="${pet.name}">
+          <h3>${pet.name}</h3>
+          <p><b>Breed:</b> ${pet.breed}</p>
+          <p><b>Age:</b> ${pet.age}</p>
+          <p><b>Location:</b> ${pet.location}</p>
+          <button onclick="openAdoptForm('${pet.name}')" ${buttonDisabled} style="${buttonStyle}">${buttonText}</button>
+        `;
+        
+        gallery.appendChild(card);
+      });
+    }
+
+    // Open adoption form
+    function openAdoptForm(petName) {
+      if (!currentUser) {
+        alert('Please login first to adopt a pet.');
+        showSection('login');
+        return;
+      }
+      
+      document.getElementById("pet-name").innerText = petName;
+      showSection("adopt-form");
+    }
+
+    // Submit adoption
+    async function submitAdoption() {
+      if (!currentUser) {
+        alert('Please login first.');
+        return;
+      }
+
+      const petName = document.getElementById("pet-name").innerText;
+      const form = document.querySelector('#adopt-form .form-container');
+      const userName = form.querySelector('input[type="text"]').value;
+      const userEmail = form.querySelector('input[type="email"]').value;
+      const userPhone = form.querySelector('input[type="tel"]').value;
+      const reason = form.querySelector('textarea').value;
+
+      if (!userName || !userEmail || !userPhone || !reason) {
+        alert('Please fill all fields.');
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/adopt`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            petName,
+            userName,
+            userEmail,
+            userPhone,
+            reason
+          }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          alert("🎉 Your adoption request has been submitted! We will contact you soon.");
+          showSection("home");
+          // Clear form
+          form.querySelector('input[type="text"]').value = '';
+          form.querySelector('input[type="email"]').value = '';
+          form.querySelector('input[type="tel"]').value = '';
+          form.querySelector('textarea').value = '';
+        } else {
+          alert(data.error || 'Adoption request failed');
+        }
+      } catch (error) {
+        alert('Network error. Please try again.');
+      }
+    }
+
+    // Load reviews from backend
+    async function loadReviews() {
+      try {
+        const response = await fetch(`${API_BASE}/reviews`);
+        const reviews = await response.json();
+        
+        if (response.ok) {
+          displayReviews(reviews);
+        }
+      } catch (error) {
+        console.error('Error loading reviews:', error);
+      }
+    }
+
+    // Display reviews
+    function displayReviews(reviews) {
+      const reviewList = document.getElementById('review-list');
+      reviewList.innerHTML = '';
+      
+      reviews.forEach(review => {
+        const reviewDiv = document.createElement('div');
+        reviewDiv.className = 'review';
+        reviewDiv.innerHTML = `<p>"${review.review_text}"</p><h4>- ${review.reviewer_name}</h4>`;
+        reviewList.appendChild(reviewDiv);
+      });
+    }
+
+    // Add review
+    async function addReview() {
+      const name = document.getElementById("reviewer-name").value.trim();
+      const text = document.getElementById("review-text").value.trim();
+      
+      if (!name || !text) {
+        alert("⚠️ Please enter your name and review text.");
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/reviews`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            reviewerName: name,
+            reviewText: text
+          }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          // Clear form
+          document.getElementById("reviewer-name").value = "";
+          document.getElementById("review-text").value = "";
+          // Reload reviews
+          loadReviews();
+          alert("Review added successfully!");
+        } else {
+          alert(data.error || 'Failed to add review');
+        }
+      } catch (error) {
+        alert('Network error. Please try again.');
+      }
+    }
+
+    // Check if admin email is entered
+    function checkAdminEmail() {
+      const emailInput = document.getElementById('login-email');
+      const phoneInput = document.getElementById('login-phone');
+      
+      if (emailInput.value === 'petadoptioncenter04@gmail.com') {
+        phoneInput.required = false;
+        phoneInput.placeholder = 'Phone Number (Not required for admin)';
+        phoneInput.style.opacity = '0.6';
+      } else {
+        phoneInput.required = true;
+        phoneInput.placeholder = 'Phone Number';
+        phoneInput.style.opacity = '1';
+      }
+    }
+
+    // Direct admin access function
+    function openAdminPanel() {
+      const adminUrl = 'http://localhost:3000/admin';
+      try {
+        const newWindow = window.open(adminUrl, '_blank');
+        if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
+          // Popup blocked, redirect current window
+          if (confirm('Popup blocked. Open admin panel in current window?')) {
+            window.location.href = adminUrl;
+          }
+        }
+      } catch (error) {
+        // Fallback to current window
+        window.location.href = adminUrl;
+      }
+    }
+
+    // Initialize app
+    window.addEventListener("load", () => {
+      checkAuth();
+      loadPets();
+      loadReviews();
+    });
+  </script>
+
+</body>
+</html>
